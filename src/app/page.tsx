@@ -13,62 +13,72 @@ import {
 } from "@/components/icons";
 
 export const revalidate = 3600;
+
 export default async function Home() {
   const featured = await getHomepageProjects();
   return (
     <main id="main">
       <section className="hero wrap" aria-labelledby="hero-title">
-        <div className="hero-portrait">
-          <Image
-            src="/images/bryan-chang.png"
-            alt="Bryan Chang"
-            fill
-            sizes="(max-width: 760px) 240px, (max-width: 1050px) 300px, 380px"
-            priority
-          />
-        </div>
-        <div className="hero-copy">
-          <p className="eyebrow">
-            <span className="status-dot" /> AI · Software · Product
-          </p>
-          <h1 id="hero-title">Bryan Chang</h1>
-          <p className="hero-subtitle">
-            Shipping Products. Leveraging AI.
-          </p>
-          <p className="hero-description">
-            Information Systems undergraduate at SMU, graduating in 2028.
-            Building practical solutions to solve pain points.
-          </p>
-          <div className="hero-actions">
-            <a className="button button-dark" href="#work">
-              View projects <DownArrow />
-            </a>
-            <a
-              className="text-link hero-github"
-              href={profile.github}
-              target="_blank"
-              rel="noreferrer"
-            >
-              GitHub <OutArrow />
-            </a>
+        <h1 id="hero-title" className="hero-title">
+          <span>Bryan</span> <span>Chang</span>
+        </h1>
+
+        <div className="hero-grid">
+          <dl className="hero-meta">
+            <div>
+              <dt>Based in</dt>
+              <dd>Singapore</dd>
+            </div>
+            <div>
+              <dt>Studying at</dt>
+              <dd>Singapore Management University</dd>
+            </div>
+            <div>
+              <dt>Currently exploring</dt>
+              <dd>Agentic AI & Product Development</dd>
+            </div>
+          </dl>
+
+          <div className="hero-portrait">
+            <Image
+              src="/images/bryan-chang.png"
+              alt="Bryan Chang"
+              fill
+              sizes="(max-width: 760px) 320px, (max-width: 1050px) 35vw, 300px"
+              priority
+            />
           </div>
-          <p className="hero-note">
-            Seeking roles in Applied AI & Software Engineering
-          </p>
+
+          <div className="hero-copy">
+            <p className="hero-subtitle">
+              Shipping products.
+              <br />
+              Leveraging AI.
+            </p>
+            <p className="hero-description">
+              Information Systems undergraduate at SMU, graduating in 2028.
+              Building practical solutions to solve pain points.
+            </p>
+            <div className="hero-actions">
+              <a className="button button-dark" href="#work">
+                View projects <DownArrow />
+              </a>
+              <a
+                className="text-link hero-github"
+                href={profile.github}
+                target="_blank"
+                rel="noreferrer"
+              >
+                GitHub <OutArrow />
+              </a>
+            </div>
+            <p className="hero-note">
+              <span className="status-dot" aria-hidden="true" />
+              Seeking roles in Applied AI & Software Engineering
+            </p>
+          </div>
         </div>
       </section>
-
-      <div className="intro-strip wrap">
-        <p>Based in Singapore</p>
-        <div>
-          <span>Studying at</span>
-          <strong>Singapore Management University</strong>
-        </div>
-        <div>
-          <span>Currently exploring</span>
-          <strong>Agentic AI & Product Development</strong>
-        </div>
-      </div>
 
       <section
         id="work"
@@ -76,23 +86,21 @@ export default async function Home() {
         aria-labelledby="work-heading"
       >
         <div className="section-head">
-          <div>
-            <p className="eyebrow">01 / Selected work</p>
-            <h2 id="work-heading">Selected projects</h2>
-          </div>
-          <Link href="/projects" className="text-link">
-            All projects <RightArrow />
-          </Link>
+          <h2 id="work-heading">Selected projects</h2>
+          <p className="section-intro">
+            Selected independent and academic projects, with a clear view of
+            the work I personally owned.
+          </p>
         </div>
-        <p className="section-intro">
-          Selected independent and academic projects, with a clear view of the
-          work I personally owned.
-        </p>
         <div className="project-grid">
           {featured.map((project, index) => (
             <ProjectCard project={project} index={index} key={project.slug} />
           ))}
         </div>
+        <Link href="/projects" className="more-bar">
+          <span>All projects</span>
+          <RightArrow />
+        </Link>
       </section>
 
       <section
@@ -100,11 +108,10 @@ export default async function Home() {
         className="experience-section"
         aria-labelledby="experience-heading"
       >
-        <div className="wrap experience-layout">
-          <div className="experience-heading">
-            <p className="eyebrow">02 / Experience</p>
+        <div className="wrap">
+          <div className="section-head">
             <h2 id="experience-heading">Experience</h2>
-            <p>
+            <p className="section-intro">
               From Agentic AI in healthcare to an early-stage venture, I’ve
               worked at the intersection of technology, people, and business.
             </p>
@@ -117,11 +124,10 @@ export default async function Home() {
                 open={index === 0}
               >
                 <summary>
-                  <div>
-                    <span className="experience-date">{exp.date}</span>
-                    <h3>{exp.company}</h3>
-                    <p>{exp.role}</p>
-                  </div>
+                  <span className="experience-date">{exp.date}</span>
+                  <h3>{exp.company}</h3>
+                  <p className="experience-role">{exp.role}</p>
+                  <span className="experience-type">{exp.type}</span>
                   <span className="expand-symbol" aria-hidden="true" />
                 </summary>
                 <div className="experience-body">
@@ -140,19 +146,13 @@ export default async function Home() {
 
       <section className="section wrap" aria-labelledby="skills-heading">
         <div className="section-head">
-          <div>
-            <p className="eyebrow">03 / Capabilities</p>
-            <h2 id="skills-heading">Skills & capabilities</h2>
-          </div>
-          <p className="section-aside">
-            Technical foundations.
-            <br />
-            Product and business context.
+          <h2 id="skills-heading">Skills</h2>
+          <p className="section-intro">
+            Technical foundations, grounded in product and business context.
           </p>
         </div>
         <div className="capability-grid">
           <article>
-            <span className="capability-number">01</span>
             <h3>AI & Machine Learning</h3>
             <p>
               Model evaluation, agentic AI, supervised learning and prompt
@@ -163,7 +163,6 @@ export default async function Home() {
             </Link>
           </article>
           <article>
-            <span className="capability-number">02</span>
             <h3>Software & Systems</h3>
             <p>
               Full Stack Development, Docker, API Gateways, DevOps on Microsoft
@@ -174,7 +173,6 @@ export default async function Home() {
             </Link>
           </article>
           <article>
-            <span className="capability-number">03</span>
             <h3>Product Development & Analytics</h3>
             <p>
               Customer discovery, GTM, financial modelling, and data analytics.
@@ -191,15 +189,12 @@ export default async function Home() {
         className="about-section wrap"
         aria-labelledby="about-heading"
       >
-        <div className="about-label">
-          <p className="eyebrow">04 / About</p>
-        </div>
-        <div className="about-copy">
-          <h2 id="about-heading">
-            Technical foundation.
-            <br />
-            Product perspective.
-          </h2>
+        <h2 id="about-heading" className="about-statement">
+          Technical foundation.
+          <br />
+          Product perspective.
+        </h2>
+        <div className="about-columns">
           <p>
             I’m studying Information Systems at SMU, majoring in Product
             Development and Business Analytics, with expected graduation in
@@ -212,11 +207,6 @@ export default async function Home() {
             tennis, or trying out new food places{" "}
             <i>(if you have any recommendations let me know)!</i>
           </p>
-          <div className="about-facts">
-            <span>Sports Enthusiast</span>
-            <span>Travelling</span>
-            <span>Food Reviewer</span>
-          </div>
         </div>
       </section>
 
@@ -226,7 +216,6 @@ export default async function Home() {
         aria-labelledby="contact-heading"
       >
         <div className="wrap">
-          <p className="eyebrow">Let’s connect</p>
           <div className="contact-top">
             <h2 id="contact-heading">Let’s build something useful.</h2>
             <a
