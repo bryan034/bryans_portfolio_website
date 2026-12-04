@@ -12,16 +12,15 @@ export const profile = {
 export const experiences = [
   {
     company: "Synapxe",
-    role: "Business Analyst for GenAI",
+    role: "Product Manager for Agentic AI",
     date: "Jun 2026 - present",
     type: "Applied AI",
     summary:
-      "Supporting enterprise agentic AI delivery in Singapore healthcare.",
+      "Leading enterprise agentic AI delivery in Singapore healthcare.",
     details: [
-      "Worked with engineers, architects, and stakeholders on Agentic product, tool calls, and evaluation metrics for model capability, reasoning quality, latency, and safety.",
-      "Led UAT iterations across healthcare clusters.",
-      "Part of the team that started Agentic AI incubator sandbox programme in collaboration with AWS.",
-      "Represented Synapxe for Agentic AI product pitches and demonstrations to clients."
+      "Developed automated Python scripts to evaluate model outputs (accuracy, coherence, guardrail compliance and latency) from Excel datasets using regex-based guardrail validation and semantic similarity scoring against ground-truth responses.",
+      "Led user acceptance testing (UAT) iterations for the platform launch across Singapore’s healthcare clusters.",
+      "Led enterprise agentic AI development program in collaboration with Amazon Web Services (AWS).",
     ],
   },
   {
