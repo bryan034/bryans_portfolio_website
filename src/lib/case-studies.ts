@@ -1,10 +1,12 @@
 import "server-only";
+import Elo from "@/content/projects/elo.mdx";
 import CreditRisk from "@/content/projects/credit-risk.mdx";
 import TravelBooking from "@/content/projects/travel-booking.mdx";
 import OdooAzure from "@/content/projects/odoo-azure.mdx";
 // import mdx file as a component names xxx
 
 export const caseStudies = {
+  elo: Elo,
   "credit-risk": CreditRisk,
   "travel-booking": TravelBooking,
   "odoo-azure": OdooAzure,

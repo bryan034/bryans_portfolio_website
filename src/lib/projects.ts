@@ -32,6 +32,32 @@ export type Project = z.infer<typeof projectSchema>; //creates ts type Project f
 
 const records: Project[] = [
   {
+    slug: "elo",
+    title: "elo",
+    summary:
+      "An AI career planner that compares CVs with job requirements and builds a study schedule around skill gaps.",
+    category: "Applied AI",
+    role: "Full-stack & applied AI developer",
+    technologies: ["LangGraph", "OpenAI Responses API", "OpenRouter", "MongoDB"],
+    status: "Independent project",
+    featured: false,
+    visible: true,
+    order: 1,
+    cover: "/images/elo-roadmap.png",
+    coverAlt:
+      "elo’s daily roadmap shows a 45-minute Python exercise followed by testing and SQL practice.",
+    coverCaption: "Study roadmap with sample data",
+    repository: "bryan034/elo",
+    demoUrl: "https://elocareers.com",
+    contributions: [
+      "Added checks to mask personal details in CVs before sending text to AI models.",
+      "Split AI planning into weekly task outlines and step-by-step assignments.",
+      "Built day, week and month views for the study planner.",
+      "Automated production deployments with GitHub Actions.",
+    ],
+    contributionConfirmed: true,
+  },
+  {
     slug: "credit-risk",
     title: "Understanding credit risk",
     summary:

@@ -1,0 +1,26 @@
+<h2 id="overview">Overview</h2>
+
+A job listing might ask for Python experience, but what should an applicant practise first? [elo](https://elocareers.com) helps job seekers in Singapore compare their experience with a target role and plan specific tasks, such as writing and testing a Python endpoint.
+
+<h2 id="contribution">My contribution & project context</h2>
+
+I worked on elo as a full-stack and applied AI developer alongside other engineers.
+
+- Added checks to mask personal details in CVs before sending text to AI models.
+- Split AI planning into weekly task outlines and step-by-step assignments.
+- Built day, week and month views for the study planner.
+- Automated production deployments with GitHub Actions.
+
+<h2 id="technical">Technical approach</h2>
+
+### Checking what the CV leaves out
+
+An applicant might have used Python in coursework they left off their CV. The [assessment service](https://github.com/bryan034/elo/tree/main/services/assessment-service) compares the role with both CV evidence and skills the applicant adds manually. It distinguishes confirmed gaps from skills that still need clarification.
+
+### Fitting practice into a week
+
+The AI proposes tasks and estimates their duration. The [scheduler](https://github.com/bryan034/elo/tree/main/services/roadmap-service) checks prerequisites and finds time around calendar events. A second AI pass breaks scheduled tasks into timed steps. This adds latency, but the model only writes detailed instructions for work that fits.
+
+<h2 id="next">Further development</h2>
+
+A useful next test would follow applicants through a week of practice and compare estimated session lengths with the time they actually needed. That would help identify which tasks to split into shorter sessions.
