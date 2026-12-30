@@ -22,6 +22,20 @@ test("hirer can navigate from skills to project details", async ({ page }) => {
   const removed = await page.goto("/resume");
   expect(removed?.status()).toBe(404);
 });
+test("elo opens from the collection with its roadmap and live demo", async ({
+  page,
+}) => {
+  await page.goto("/projects");
+  await page.getByRole("link", { name: "elo", exact: true }).click();
+  await expect(page).toHaveURL(/\/projects\/elo$/);
+  await expect(page.getByRole("link", { name: /Live demo/ })).toHaveAttribute(
+    "href",
+    "https://elocareers.com",
+  );
+  const cover = page.locator(".case-cover img");
+  await cover.evaluate((image: HTMLImageElement) => image.decode());
+  await expect(cover).toHaveAttribute("src", /elo-roadmap\.png/);
+});
 test("all case studies render and missing slugs return 404", async ({
   page,
 }) => {

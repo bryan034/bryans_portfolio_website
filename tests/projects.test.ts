@@ -8,6 +8,7 @@ import {
 describe("curated content", () => {
   it("preserves editorial order and limits featured projects", () => {
     expect(getProjects().map((p) => p.slug)).toEqual([
+      "elo",
       "travel-booking",
       "odoo-azure",
       "credit-risk",

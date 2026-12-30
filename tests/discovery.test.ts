@@ -108,6 +108,7 @@ describe("portfolio discovery", () => {
     vi.stubGlobal("fetch", vi.fn().mockRejectedValue(new Error("offline")));
     expect(await getPortfolioRepositories()).toEqual([]);
     expect((await getProjectCatalog()).map((p) => p.slug)).toEqual([
+      "elo",
       "travel-booking",
       "odoo-azure",
       "credit-risk",
