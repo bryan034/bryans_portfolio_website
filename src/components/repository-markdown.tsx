@@ -62,11 +62,29 @@ export function repositoryMarkdownUrl(
     : "";
 }
 
-export function RepositoryMarkdown({ project }: { project: Project }) {
+function onlySectionHeadings() {
+  return (tree: Root) => {
+    tree.children = tree.children.filter(
+      (node) => node.type === "heading" && node.depth === 2,
+    );
+  };
+}
+
+export function RepositoryMarkdown({
+  project,
+  navigation = false,
+}: {
+  project: Project;
+  navigation?: boolean;
+}) {
   return (
     <Markdown
       skipHtml
-      remarkPlugins={[remarkGfm, omitEvidenceSections]}
+      remarkPlugins={
+        navigation
+          ? [remarkGfm, omitEvidenceSections, onlySectionHeadings]
+          : [remarkGfm, omitEvidenceSections]
+      }
       urlTransform={(url, key) =>
         repositoryMarkdownUrl(
           url,
@@ -76,12 +94,14 @@ export function RepositoryMarkdown({ project }: { project: Project }) {
         )
       }
       components={{
+        h1: () => null,
         h2: ({ node, children }) => {
           const heading = node ? text(node).trim().toLowerCase() : "";
-          return (
-            <h2 id={anchors[heading] ?? heading.replace(/[^a-z0-9]+/g, "-")}>
-              {children}
-            </h2>
+          const id = anchors[heading] ?? heading.replace(/[^a-z0-9]+/g, "-");
+          return navigation ? (
+            <a href={`#${id}`}>{node ? text(node) : heading}</a>
+          ) : (
+            <h2 id={id}>{children}</h2>
           );
         },
         a: ({ node: _node, ...props }) => (

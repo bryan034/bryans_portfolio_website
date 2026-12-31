@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { RepositoryMarkdown } from "@/components/repository-markdown";
 import { Gallery } from "@/components/gallery";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -6,7 +7,7 @@ import { getProjectCatalog, getCatalogProject } from "@/lib/project-catalog";
 import { RepositoryCaseStudy } from "@/components/repository-case-study";
 import { getCaseStudy } from "@/lib/case-studies";
 import { getPublicRepository } from "@/lib/github";
-import { OutArrow, RightArrow } from "@/components/icons";
+
 export const revalidate = 3600;
 export const dynamicParams = true;
 export async function generateStaticParams() {
@@ -49,7 +50,7 @@ export default async function ProjectPage({
     <main id="main" className="wrap">
       <header className="case-header">
         <Link href="/projects" className="breadcrumb">
-          ← Back to projects
+          Back to projects
         </Link>
         <p className="eyebrow">
           {project.category} / {project.status}
@@ -84,19 +85,23 @@ export default async function ProjectPage({
             alt: project.coverAlt,
             width: 720,
             height: 520,
-            caption:
-              project.coverCaption ??
-              "Concept illustration of the project domain. Select to enlarge. Original screenshots and recordings will be added when available.",
+            caption: project.coverCaption ?? "Select to enlarge.",
           },
         ]}
       />
       <div className="case-body">
         <aside className="case-aside" aria-label="Case study navigation">
           <h2>In this case study</h2>
-          <a href="#overview">Overview</a>
-          <a href="#contribution">My contribution & context</a>
-          <a href="#technical">Technical approach</a>
-          <a href="#next">Further development</a>
+          {project.caseStudy ? (
+            <RepositoryMarkdown project={project} navigation />
+          ) : (
+            <>
+              <a href="#overview">Overview</a>
+              <a href="#contribution">My contribution & context</a>
+              <a href="#technical">Technical approach</a>
+              <a href="#next">Further development</a>
+            </>
+          )}
           {!project.contributionConfirmed && project.source !== "github" && (
             <p className="contribution-note">
               Résumé-backed summary. The exact division of work within the
@@ -106,7 +111,7 @@ export default async function ProjectPage({
           {repository && (
             <div className="repository-info">
               <a href={repository.url} target="_blank" rel="noreferrer">
-                View repository <OutArrow />
+                View repository
               </a>
               {repository.language && <p>{repository.language}</p>}
               {repository.archived && <p>Archived repository</p>}
@@ -128,7 +133,7 @@ export default async function ProjectPage({
           )}
           {project.demoUrl && (
             <a href={project.demoUrl} target="_blank" rel="noreferrer">
-              Live demo ↗
+              Live demo
             </a>
           )}
         </aside>
@@ -138,10 +143,10 @@ export default async function ProjectPage({
       </div>
       <div className="case-bottom">
         <Link className="text-link" href="/projects">
-          ← All projects
+          All projects
         </Link>
         <Link className="text-link" href={`/projects/${next.slug}`}>
-          Next: {next.title} <RightArrow />
+          Next · {next.title}
         </Link>
       </div>
     </main>

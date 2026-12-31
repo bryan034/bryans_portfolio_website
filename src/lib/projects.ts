@@ -36,7 +36,7 @@ const records: Project[] = [
     title: "elo",
     summary:
       "An AI career planner that compares CVs with job requirements and builds a study schedule around skill gaps.",
-    category: "Applied AI",
+    category: "Applied AI / Full-stack",
     role: "Full-stack & applied AI developer",
     technologies: ["LangGraph", "OpenAI Responses API", "OpenRouter", "MongoDB"],
     status: "Independent project",
@@ -71,7 +71,8 @@ const records: Project[] = [
     order: 4,
     cover: "/images/credit-score-card.png",
     coverAlt:
-      "Conceptual illustration of lending data flowing into model comparison and credit-risk prediction; not a project screenshot.",
+      "Net profit, approval rate and default rate by credit score cutoff.",
+    coverCaption: "Credit scorecard cutoff analysis",
     contributions: [
       "Cleaned, categorised, binned, and merged lending data.",
       "Performed correlation analysis, fine and coarse classing, feature selection, and weight-of-evidence binning.",
@@ -93,7 +94,8 @@ const records: Project[] = [
     order: 2,
     cover: "/images/travellust.png",
     coverAlt:
-      "Conceptual architecture illustration showing booking, service communication, and RabbitMQ; not a project screenshot.",
+      "Flight search and travel planning on the TravelLust homepage.",
+    coverCaption: "TravelLust flight search",
     repository: "curryriiiice/IS213-travellust",
     contributions: [
       "Designed the microservice architecture.",
@@ -113,9 +115,10 @@ const records: Project[] = [
     featured: true,
     visible: true,
     order: 3,
-    cover: "/images/odoo-azure.jpg",
+    cover: "/images/azure-deployment.png",
     coverAlt:
-      "Conceptual illustration of Odoo ERP, Azure infrastructure, and a connected database; not a project screenshot.",
+      "Azure portal showing a successful deployment.",
+    coverCaption: "Azure deployment confirmation",
     contributions: [
       "Configured and deployed an Odoo ERP system on Microsoft Azure using Azure Kubernetes Service (AKS).",
       "Selected and set up a suitable Azure virtual machine based on workload requirements and cost.",

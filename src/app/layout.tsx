@@ -1,11 +1,10 @@
 import type { Metadata } from "next"; //import type means used for checking code, wo adding runtime functionality. imports next.js ts definition for page metadata
-import { Header } from "@/components/header"; //@ shorthand for src
 import { Footer } from "@/components/footer";
 import "./globals.css";
 export const metadata: Metadata = { //: Metadata checks that obj contains valid Next.js metadata fields. settings described to browsers and search engines
-  icons: { icon: "/icon.svg" }, //files inside public accessible from website's root, so can start with /
+  icons: { icon: "/icon.png" }, //files inside public accessible from website's root, so can start with /
   title: {
-    default: "About Me",
+    default: "Bryan Chang — Applied AI & Software",
     template: "%s — Bryan Chang", //%s replaced with child's title page
   },
   description: //defines default description used in page's metadata. search engine may use it as a search-result snippet (for SEO)
@@ -20,7 +19,6 @@ export default function RootLayout({ //export default lets next.js recognise it 
         <a href="#main" className="skip-link">
           Skip to content
         </a>
-        <Header />
         {children}
         <Footer />
       </body>

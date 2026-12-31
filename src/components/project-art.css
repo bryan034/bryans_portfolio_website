@@ -1,0 +1,221 @@
+.art {
+  position: relative;
+  overflow: hidden;
+  container-type: size;
+  isolation: isolate;
+  background: #232431;
+}
+.snapshot {
+  position: absolute;
+  inset: 0;
+}
+.snapshot img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  max-width: none;
+}
+.art-elo {
+  background: linear-gradient(
+    135deg,
+    #eff7f4,
+    #c8e5da 44%,
+    #94bcb4 86%,
+    #f3ebe0
+  );
+}
+.art-elo:before,
+.art-elo:after {
+  content: "";
+  position: absolute;
+  top: -35%;
+  left: 23%;
+  width: 99%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 1px solid #ffffffab;
+  box-shadow:
+    -1cqw 1cqw 4cqw #fff5,
+    inset 1cqw -1cqw 4cqw #fff6,
+    0 2cqw 6cqw #10163212;
+}
+.art-elo:after {
+  width: 125%;
+  top: -53%;
+  left: 12%;
+  opacity: 0.5;
+  z-index: -1;
+}
+.art-elo .snapshot {
+  inset: 14% 3% auto auto;
+  width: 88%;
+  aspect-ratio: 1.25;
+  transform: perspective(160cqw) rotateY(-14deg) rotateX(8deg) rotateZ(-6deg);
+  border: 1.35cqw solid #12151a;
+  border-radius: 3cqw;
+  overflow: hidden;
+  box-shadow:
+    0 0 0 0.3cqw #eee,
+    0 0 0 0.5cqw #52545c,
+    -0.6cqw 0.9cqw 0.25cqw #515e60,
+    -3cqw 5cqw 7cqw #081d2470;
+}
+.feature > .art-elo .snapshot {
+  width: 64%;
+  top: 22%;
+  right: -6%;
+  border-width: 0.8cqw;
+  border-radius: 1.6cqw;
+  box-shadow:
+    0 0 0 0.12cqw #a4b0ac,
+    0 0 0 0.22cqw #343d3c,
+    0 0 0 0.34cqw #e2eee9,
+    -0.5cqw 0.5cqw 0.3cqw #515e60,
+    -2cqw 4cqw 6cqw #081d2490;
+}
+
+.art-odoo-azure {
+  background: linear-gradient(
+    130deg,
+    #effbff,
+    #c0e2fe 44%,
+    #78bced 85%,
+    #effbff
+  );
+}
+.art-odoo-azure .snapshot {
+  inset: 13% auto auto 11%;
+  width: 77%;
+  aspect-ratio: 1.7;
+  transform: rotate(-5deg);
+  background: white;
+  box-shadow: 0 3cqw 6cqw #0f58a639;
+  border-radius: 3cqw;
+}
+.art-odoo-azure .snapshot img {
+  object-fit: contain;
+  border-radius: inherit;
+  background: white;
+}
+.art-odoo-azure .snapshot:before,
+.art-odoo-azure .snapshot:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #eef8ffca;
+  border-radius: inherit;
+  z-index: -1;
+  transform: translate(4%, 11%) rotate(6deg);
+  box-shadow: 0 3cqw 6cqw #0f58a639;
+}
+.art-odoo-azure .snapshot:before {
+  transform: translate(7%, 23%) rotate(12deg);
+  opacity: 0.55;
+}
+.feature > .art-odoo-azure .snapshot {
+  width: 50%;
+  top: 22%;
+  left: 46%;
+  border-radius: 1.6cqw;
+}
+
+.art-credit-risk {
+  background: linear-gradient(140deg, #f7f6ee, #ffe6c4 75%, #e0ab78);
+}
+.art-credit-risk .snapshot {
+  transform: rotate(-8deg) scale(1.1);
+  mix-blend-mode: multiply;
+}
+.art-credit-risk img {
+  position: absolute;
+  top: -11%;
+  left: -7%;
+  width: 150%;
+  height: auto;
+}
+.feature > .art-credit-risk .snapshot {
+  inset: 20% -12% 8% 47%;
+  transform: rotate(-6deg);
+  box-shadow: 0 3cqw 5cqw #bb7d462d;
+  mix-blend-mode: normal;
+  border-radius: 1cqw;
+  background: white;
+  overflow: hidden;
+}
+.feature > .art-credit-risk img {
+  width: 100%;
+  top: 3%;
+  left: 0;
+}
+.art-travel-booking {
+  background: #0b0c10;
+}
+.art-travel-booking img,
+.art-foodfolio img {
+  position: absolute;
+  width: 228%;
+  height: auto;
+  left: -64%;
+  top: 50%;
+  transform: translateY(-32%);
+}
+.art-foodfolio img {
+  width: max(401cqw, 634cqh);
+  left: 50%;
+  translate: -84.1% 0;
+  transform: translateY(-51.4%);
+}
+.art-reports {
+  background: linear-gradient(
+    130deg,
+    #f4f5ff,
+    #d4d9ff 44%,
+    #939fe7 85%,
+    #f4f5ff
+  );
+}
+.art-reports .snapshot {
+  inset: auto;
+  left: 33%;
+  top: calc(50% - 22cqw);
+  width: 34%;
+  aspect-ratio: 100/130;
+  box-shadow: 0 2cqw 4cqw #18265941;
+  overflow: hidden;
+  border-radius: 0.7cqw;
+  transform-origin: 50% 88%;
+  background: white;
+}
+.art-reports img {
+  position: absolute;
+  width: 700%;
+  height: auto;
+  left: -58%;
+  top: -122%;
+}
+.art-reports .snapshot:first-child {
+  transform: translate(-32%, 7%) rotate(-15deg);
+  opacity: 0.85;
+}
+.art-reports .snapshot:nth-child(2) {
+  transform: translate(32%, 7%) rotate(15deg);
+  opacity: 0.9;
+}
+@media (max-width: 700px) {
+  .feature > .art-elo .snapshot {
+    width: 87%;
+    top: 49%;
+    right: -3%;
+    border-width: 1.4cqw;
+    border-radius: 2.6cqw;
+  }
+  .feature > .art-odoo-azure .snapshot {
+    width: 73%;
+    left: 11%;
+    top: 48%;
+  }
+  .feature > .art-credit-risk .snapshot {
+    inset: 50% -6% 8% 7%;
+  }
+}

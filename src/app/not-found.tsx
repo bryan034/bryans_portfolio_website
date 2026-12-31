@@ -8,9 +8,9 @@ export default function NotFound() {
         <br />
         <em>a different path.</em>
       </h1>
-      <p>Let’s get you back to the work.</p>
+      <p>Let’s get you back to the projects.</p>
       <Link className="button button-dark" href="/projects">
-        Explore projects ↗
+        Explore projects
       </Link>
     </main>
   );

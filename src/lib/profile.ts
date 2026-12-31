@@ -12,6 +12,7 @@ export const profile = {
 export const experiences = [
   {
     company: "Synapxe",
+    logo: "/images/brands/synapxe.png",
     role: "Product Manager for Agentic AI",
     date: "Jun 2026 - present",
     type: "Applied AI",
@@ -25,6 +26,7 @@ export const experiences = [
   },
   {
     company: "SportsFinder",
+    logo: "/images/brands/sportsfinder.jpg",
     role: "Co-founder",
     date: "Jun 2023 - Jun 2025",
     type: "Product & entrepreneurship",
@@ -37,6 +39,7 @@ export const experiences = [
   },
   {
     company: "SEA Bridge",
+    logo: "/images/brands/sea-bridge.png",
     role: "Analyst",
     date: "May - Aug 2025",
     type: "Consulting",
@@ -48,6 +51,7 @@ export const experiences = [
   },
   {
     company: "Covenant Capital",
+    logo: "/images/brands/covenant.png",
     role: "Investment Analyst",
     date: "Jan - May 2024",
     type: "Investment Analytics",

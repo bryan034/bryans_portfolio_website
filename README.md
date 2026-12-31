@@ -55,7 +55,7 @@ No public deployment has been configured. A container running on your computer i
 ## How the site works
 
 1. `src/lib/projects.ts` validates curated project records. `src/lib/project-catalog.ts` merges them with public GitHub repositories owned by `bryan034` and tagged `portfolio`, deduplicating curated repository entries.
-2. Home, Projects, and detail routes load this server-side catalog. The homepage explicitly selects Foodfolio, ERP in the cloud, and credit risk in that order through `getHomepageProjects()`. This selection takes priority over repository-authored featured settings; all visible projects remain in the full collection.
+2. Home, Projects, and detail routes load this server-side catalog. The homepage explicitly selects elo, Odoo on Azure, and credit risk in that order through `getHomepageProjects()`. This selection takes priority over repository-authored featured settings; all visible projects remain in the full collection.
 3. `src/lib/case-studies.ts` maps curated slugs to trusted local MDX. Discovered projects read their JSON metadata and Markdown article from `bryans_portfolio`; a basic React detail page is used when the article is absent. Remote MDX is never executed.
 4. GitHub repository lists are paginated and cached for one hour, with five-second request timeouts. Authored JSON and Markdown files are fetched without caching in development (refresh the page after a push), and cached for one hour in production. Revalidation is request-driven, not a background schedule. New dynamic project routes are permitted after the production build, so new tagged repositories do not require rebuilding the website.
 5. GitHub failures leave curated projects available. Missing or broken covers use a themed placeholder.
@@ -103,4 +103,8 @@ Production builds use Next.js’s supported Webpack compiler because the local s
 
 ## Visual design
 
-The design takes inspiration from Revolut’s bold sans-serif typography and simple controls while retaining Bryan’s cream, sage, warm-brown, and dark-brown palette. Inter is self-hosted through `@fontsource-variable/inter`; no proprietary Revolut font is included. The supplied portrait lives at `public/images/bryan-chang.png` and is displayed in a circular CSS frame at the left of the hero. To adjust the crop, change `.hero-portrait img` in `src/app/globals.css`. The original photo file is preserved. GitHub is linked in the hero, navigation, and contact section. The resume page and its links have been removed.
+The reflective BC monogram lives in `public/images/bc.webp`. The About dialog uses the original portrait and biography. Company logos and elo wordmarks live under `public/images/brands`. Inter is self-hosted through `@fontsource-variable/inter`.
+
+The home page opens with a 1.78-second CSS montage. Reduced-motion visitors skip it. The project grid displays six entries before the optional More projects disclosure. The card art uses local screenshots (including the Foodfolio and Report Formatter portfolio covers) for predictable framing. Update the crops in `src/components/project-art.css` when the screenshots change.
+
+The skyline is [Panorama of Singapore’s Marina Bay](https://commons.wikimedia.org/wiki/File:Panorama_of_Singapore%27s_Marina_Bay.jpg) by Rocks n’ Scapes, [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/), cropped and colour graded in CSS.
